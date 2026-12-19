@@ -5,6 +5,18 @@ All notable changes to ANTISEQUENCE are documented here. This project follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-18
+
+- Upgrade `needletail` from `0.5` to `0.7.4` (migrating from `xz2`/`lzma-sys`
+  to `liblzma 0.4`/`liblzma-sys`) so downstream crates linking `sshash-lib` /
+  `piscem-rs` / `needletail 0.7` no longer hit a `links = "lzma"` conflict.
+- Upgrade optional `rapidgzip-core` from `0.2.0` to `0.3.1` (matching
+  `piscem-rs` and picking up the 0.3.1 shared-pool fix).
+- Refresh internal dependencies (`bio 4.2`, `colored 3.1`, `flate2 1.1`,
+  `gzp 2.0.4`, `memchr 2.8`, `rayon 1.12`, `regex 1.13`, `smallvec 1.15`,
+  `proptest 1.12`) while preserving MSRV 1.88 and deterministic `rand 0.8`
+  regression streams.
+
 ## [0.1.0] - 2026-08-22
 
 - Atomic graph execution lifecycle: a graph runs at most once, repeated
@@ -45,5 +57,6 @@ All notable changes to ANTISEQUENCE are documented here. This project follows
 - Baseline SSE2/NEON defaults and an explicit architecture-tuned application
   build feature.
 
-[Unreleased]: https://github.com/COMBINE-lab/ANTISEQUENCE/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/COMBINE-lab/ANTISEQUENCE/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/COMBINE-lab/ANTISEQUENCE/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/COMBINE-lab/ANTISEQUENCE/releases/tag/v0.1.0

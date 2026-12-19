@@ -1,6 +1,6 @@
 [package]
 name = "antisequence"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 rust-version = "1.88"
 description = "A high-performance graph execution backend for sequencing-read preprocessing"
@@ -30,27 +30,27 @@ all-features = false
 features = ["accelerated-gzip"]
 
 [dependencies]
-needletail = "0.5"
-bio = { version = "4.0.1", default-features = false }
+needletail = "0.7.4"
+bio = { version = "4.2", default-features = false }
 rustc-hash = "1.1"
 hashbrown = "0.17"
-flate2 = { version = "1.0", features = ["zlib-rs"], default-features = false }
-gzp = { version = "2.0.2", default-features = false, features = ["deflate", "flate2"] }
-rapidgzip-core = { version = "0.2.0", optional = true }
-regex = "1.8"
+flate2 = { version = "1.1", features = ["zlib-rs"], default-features = false }
+gzp = { version = "2.0.4", default-features = false, features = ["deflate", "flate2"] }
+rapidgzip-core = { version = "0.3.1", optional = true }
+regex = "1.13"
 thiserror = "2.0"
 # 0.8.6 fixes RUSTSEC-2026-0097 while preserving the deterministic 0.8 API
 # and Xoshiro stream used by ambiguity-policy regression tests.
 rand = { version = "0.8.6", default-features = false }
 rand_xoshiro = "0.6"
 thread_local = "1.1"
-memchr = "2.5"
-colored = "2.0"
+memchr = "2.8"
+colored = "3.1"
 serde_json = "1.0"
 serde = { version = "1.0", features = ["derive"] }
 cfg-if = "1.0"
-rayon = "1.10"
-smallvec = "1.11"
+rayon = "1.12"
+smallvec = "1.15"
 parking_lot = "0.12"
 crossbeam-channel = "0.5"
 # optional global allocators
@@ -84,7 +84,7 @@ block-aligner-baseline = { package = "block-aligner", version = "0.5", optional 
 block-aligner-release = { package = "block-aligner", version = "0.5", optional = true, features = ["simd_neon"] }
 
 [dev-dependencies]
-proptest = "1.7"
+proptest = "1.12"
 
 [profile.bench]
 opt-level = 3
